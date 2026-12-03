@@ -513,10 +513,8 @@ def self_check():
     r = runs.Run(100, 7)
     r.q.put(None)
     state.ACTIVE[100] = r
-    tap("push:7", 1)
-    assert "A session is running in dockbench-a" in calls[-2][1]["text"] and len(pushed) == 1, calls[-2]
-    tap("pushgo:7:0123456789ab", 900)  # a confirmation tapped after a session started
-    assert "A session is running" in calls[-2][1]["text"] and calls[-2][0] == "editMessageText" and len(pushed) == 1, calls[-2]
+    tap("push:7", 1)  # a running session does not block a push: the user decides
+    assert calls[-2][1]["text"].startswith("Push 2 commits") and len(pushed) == 1, calls[-2]
     state.ACTIVE.clear()
     ahead["ahead"] = 0
     push.ask(7)

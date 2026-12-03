@@ -116,7 +116,7 @@ A screenshot without a caption means "look at the attached screenshot(s) and fix
 
 ### Pinned status and pushing
 
-Each topic has a pinned message with the container's repo and branch, uncommitted changes, commits to push and the topic's sessions, updated about every minute. When a branch has commits to push, the pin shows a **⬆** button; after one confirmation tap the container runs `git push` with its own credentials. Pushing is refused while a session of that container is running.
+Each topic has a pinned message with the container's repo and branch, uncommitted changes, commits to push and the topic's sessions, updated about every minute. When a branch has commits to push, the pin shows a **⬆** button; after one confirmation tap the container runs `git push` with its own credentials. A running session does not block the push: you decide when to push.
 
 ### Claude usage and commands
 

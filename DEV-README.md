@@ -45,7 +45,7 @@ If the pin is deleted, the bot posts and pins a new one. Without the Pin message
 
 ### Pushing
 
-The pin shows one **⬆ <repo> (N)** button per repo with commits its upstream lacks. A tap, or `/push` in the topic, asks for confirmation. **✔ Push** runs `git push` (no force) in the container as its normal user, with the container's own git credentials, and the message turns into git's output with remote URLs hidden. A confirmation answered after the branch moved pushes nothing, so ask again. Pushing is refused while a session of that container runs or waits, so a half-done change is never pushed.
+The pin shows one **⬆ <repo> (N)** button per repo with commits its upstream lacks. A tap, or `/push` in the topic, asks for confirmation. **✔ Push** runs `git push` (no force) in the container as its normal user, with the container's own git credentials, and the message turns into git's output with remote URLs hidden. A confirmation answered after the branch moved pushes nothing, so ask again. A running session does not block a push (user decision 2026-12-03): the user decides when the commits are ready.
 
 ### Claude usage
 

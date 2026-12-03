@@ -13,12 +13,6 @@ def scrub(out):
     return re.sub(r"\S+://\S+|\S+@[^\s:]+:\S+", "<remote>", out)
 
 
-def running_in(name):
-    """Whether a bot session runs or waits in container dockbench-<name>: a push then could carry half-done work."""
-    with state.LOCK:
-        return any(r.q.unfinished_tasks and (state.STATE["sessions"].get(str(r.key)) or {}).get("name") == name for r in state.ACTIVE.values())
-
-
 def facts(cid):
     """(git, subs, None) of the container from the agent's pin-info route, else (None, [], the reason to show): no exec, `git push` is the only process /push starts."""
     try:
@@ -35,8 +29,6 @@ def check(tid, sub=None):
     c = dockerapi.container(name)
     if not c or c["State"] != "running":
         return name, None, None, f"dockbench-{name} is {c['State'] if c else 'not found'}, nothing pushed."
-    if running_in(name):
-        return name, None, None, f"A session is running in dockbench-{name}: push once it is done."
     g, subs, why = facts(c["Id"])
     if why:
         return name, None, None, why
@@ -83,7 +75,7 @@ def ask(tid, sub=None):
 
 
 def go(tid, mid, oid, sub=None):
-    """The confirmation tap on message mid: check again (sessions may have changed since) and that HEAD is still the commit oid the question was about, then push in the workspace or its subrepo sub. No force, no shell; GIT_TERMINAL_PROMPT=0 and timeout so a missing credential fails instead of hanging."""
+    """The confirmation tap on message mid: check again and that HEAD is still the commit oid the question was about, then push in the workspace or its subrepo sub. No force, no shell; GIT_TERMINAL_PROMPT=0 and timeout so a missing credential fails instead of hanging."""
     name, cid, g, why = check(tid, sub)
     if not why and not g["oid"].startswith(oid):
         why = "The branch moved since this question, nothing pushed: tap Push or send /push again."
